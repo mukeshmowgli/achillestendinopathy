@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sama Bullets: Achilles Tendinopathy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+        }
+        .primary-dark { background-color: #0A4C6A; color: white; }
+        .primary-text { color: #0A4C6A; }
+        .accent-light { background-color: #E0F2F7; }
+        .accent-border { border-color: #0A4C6A; }
+        .danger-light { background-color: #FFF5F5; }
+        .danger-text { color: #C53030; }
+        .danger-border { border-color: #C53030; }
+        .section-title {
+            @apply text-3xl font-bold primary-text mb-6 border-b-2 accent-border pb-2;
+        }
+        .card {
+            @apply bg-white rounded-lg shadow-lg p-6;
+        }
+        .nav-link {
+            @apply px-4 py-2 text-lg font-semibold text-gray-700 rounded-md transition-colors duration-300 cursor-pointer;
+            transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for hover and active states */
+        }
+        .nav-link:hover {
+            @apply bg-gray-100;
+        }
+        .nav-link.active {
+            @apply primary-dark text-white;
+        }
+        .page-content {
+            display: none;
+        }
+        .page-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out; /* Fade-in animation for page switch */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nested-tab-button {
+            @apply px-4 py-3 font-bold text-gray-800 bg-gray-100 rounded-lg transition-all duration-300 cursor-pointer shadow-sm hover:shadow-md text-center border border-gray-300;
+        }
+        .nested-tab-button.active {
+            @apply primary-dark text-white shadow-lg scale-105 border-transparent;
+        }
+        .nested-tab-content {
+            @apply hidden p-6 bg-white rounded-lg shadow-inner mt-4 border border-gray-200;
+        }
+        .nested-tab-content.active {
+            @apply block;
+        }
+        ul.bullet-list li {
+            padding-left: 1.25rem;
+            position: relative;
+        }
+        ul.bullet-list li::before {
+            content: '•';
+            color: #0A4C6A;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        ol.numbered-list li {
+            padding-left: 1.5rem;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold primary-text">
+                <a href="#">The Sama Bullets</a>
+            </div>
+            <div id="main-nav" class="space-x-2">
+                <a onclick="switchPage(event, 'patients')" class="nav-link active">For Patients</a>
+                <a onclick="switchPage(event, 'clinicians')" class="nav-link">For Clinicians</a>
+                <a onclick="switchPage(event, 'general')" class="nav-link">General Info</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Patient Page Content -->
+    <div id="patients" class="page-content active">
+        <!-- Hero Section -->
+        <section class="primary-dark text-white">
+            <div class="container mx-auto px-6 py-20 text-center">
+                <h1 class="text-5xl font-bold mb-4">Understanding Achilles Tendinopathy</h1>
+                <p class="text-xl max-w-3xl mx-auto">Information for Patients</p>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-6 py-12">
+            <section class="mb-16">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="card accent-light transition-transform transform hover:scale-105">
+                        <h3 class="text-2xl font-bold primary-text mb-4">What is Achilles Tendinopathy?</h3>
+                        <p class="mb-4">Achilles tendinopathy is a common condition that causes pain, stiffness, and swelling in the Achilles tendon – the strong cord connecting your calf muscles to your heel bone. It's not usually caused by inflammation (like a 'tendinitis'), but rather by a series of small tears and structural changes in the tendon over time. This is often due to overuse or overloading the tendon beyond its capacity.</p>
+                        <p>Think of it as the tendon struggling to keep up with the demands placed on it, leading to a 'failed healing' response.</p>
+                    </div>
+                    <div class="card text-center transition-transform transform hover:scale-105">
+                        <h3 class="text-xl font-bold primary-text mb-4">Healthy Tendon vs. Tendinopathy</h3>
+                        <div class="w-full rounded-lg bg-gray-50 p-4 border">
+                            <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" aria-labelledby="svg-title-patient" role="img">
+                                <title id="svg-title-patient">Illustration of Healthy vs. Tendinopathic Achilles Tendon</title>
+                                <rect x="0" y="0" width="200" height="200" fill="#E0F2F7" />
+                                <text x="100" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#0A4C6A">Healthy Tendon</text>
+                                <path d="M 20 50 H 180 M 20 70 H 180 M 20 90 H 180 M 20 110 H 180 M 20 130 H 180 M 20 150 H 180 M 20 170 H 180" stroke="#38a169" stroke-width="3" />
+                                <text x="100" y="190" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" fill="#333">Organised, parallel fibres</text>
+                                <line x1="200" y1="10" x2="200" y2="190" stroke="#ccc" stroke-width="1" />
+                                <rect x="200" y="0" width="200" height="200" fill="#FEF2F2" />
+                                <text x="300" y="25" font-family="Inter, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#C53030">Tendinopathy</text>
+                                <path d="M 220 60 C 250 40, 280 80, 310 50 S 370 70, 380 90" stroke="#C53030" stroke-width="2" fill="none"/>
+                                <path d="M 220 90 C 240 120, 270 80, 300 110 S 350 100, 380 120" stroke="#C53030" stroke-width="2" fill="none"/>
+                                <path d="M 220 130 C 250 150, 280 110, 310 140 S 360 160, 380 150" stroke="#C53030" stroke-width="2" fill="none"/>
+                                <path d="M 240 70 C 245 75, 250 72, 255 78" stroke="blue" stroke-width="1" fill="none" />
+                                <circle cx="255" cy="78" r="1.5" fill="red"/>
+                                <path d="M 330 130 C 335 125, 340 128, 345 122" stroke="blue" stroke-width="1" fill="none" />
+                                <circle cx="345" cy="122" r="1.5" fill="red"/>
+                                <text x="300" y="190" font-family="Inter, sans-serif" font-size="10" text-anchor="middle" fill="#333">Disorganised fibres & new vessels/nerves</text>
+                            </svg>
+                        </div>
+                        <div class="flex justify-around mt-4 text-sm">
+                            <div class="text-left">
+                                <h4 class="font-semibold text-green-600">Healthy Tendon</h4>
+                                <ul class="bullet-list space-y-1">
+                                    <li>Organised, parallel fibres</li>
+                                    <li>Strong & efficient</li>
+                                    <li>Normal blood flow</li>
+                                </ul>
+                            </div>
+                            <div class="text-left">
+                                <h4 class="font-semibold text-red-600">Tendinopathy</h4>
+                                <ul class="bullet-list space-y-1">
+                                    <li>Disorganised, messy fibres</li>
+                                    <li>Weakened & less efficient</li>
+                                    <li>New nerve & vessel growth (pain source)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mt-8">
+                     <h3 class="text-2xl font-bold primary-text mb-4 text-center">What Causes It? Common Risk Factors</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <h4 class="font-bold text-lg mb-2 primary-text">Factors About You (Intrinsic)</h4>
+                            <ul class="bullet-list space-y-2">
+                                <li class="flex items-start">Decreased calf strength or flexibility.</li>
+                                <li class="flex items-start">Foot posture (e.g., flat feet or very high arches).</li>
+                                <li class="flex items-start">Increasing age and being overweight.</li>
+                                 <li class="flex items-start">Associated medical conditions like diabetes or high cholesterol.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <h4 class="font-bold text-lg mb-2 primary-text">Factors You Do (Extrinsic)</h4>
+                            <ul class="bullet-list space-y-2">
+                                <li class="flex items-start">Sudden increase in training (e.g., running distance or speed).</li>
+                                <li class="flex items-start">Changing your training surface (e.g., from grass to road).</li>
+                                <li class="flex items-start">Poorly supportive footwear.</li>
+                                 <li class="flex items-start">Excessive hill running.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mt-8 accent-light">
+                     <h3 class="text-2xl font-bold primary-text mb-4">How Can I Manage It?</h3>
+                    <p class="mb-4">Recovery is an active process that takes time and patience. The key is to manage the load on your tendon and gradually build its strength back up.</p>
+                     <ol class="numbered-list space-y-3">
+                        <li><strong class="primary-text">Modify, Don't Stop:</strong> Find a level of activity that doesn't significantly increase your pain. This might mean shorter walks, less running, or switching to swimming or cycling. Complete rest is often unhelpful.</li>
+                        <li><strong class="primary-text">Strengthen It:</strong> The most important part of treatment is a targeted exercise program from a physiotherapist. This involves specific types of calf raises to stimulate healing and build tendon strength.</li>
+                        <li><strong class="primary-text">Check Your Footwear:</strong> Ensure your shoes are supportive and not worn out. Sometimes a small heel lift insert can provide temporary relief.</li>
+                        <li><strong class="primary-text">Be Patient:</strong> Tendons heal slowly. A consistent exercise program over 3-6 months is often needed to see significant improvement.</li>
+                    </ol>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Clinician Page Content -->
+    <div id="clinicians" class="page-content">
+        <!-- Hero Section -->
+        <section class="primary-dark text-white">
+            <div class="container mx-auto px-6 py-20 text-center">
+                <h1 class="text-5xl font-bold mb-4">Achilles Tendinopathy: A Clinical Overview</h1>
+                <p class="text-xl max-w-3xl mx-auto">A Guide for Healthcare Professionals</p>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-6 py-12">
+            <section>
+                <div class="card mb-12">
+                    <h3 class="text-2xl font-bold primary-text mb-4">Pathophysiology</h3>
+                    <p class="mb-4">The condition is best understood as a failed healing response. Instead of inflammation, the tendon undergoes a degenerative process. Key features include:</p>
+                    <ul class="bullet-list space-y-2">
+                        <li><strong>Collagen Disarray:</strong> Disorganisation and separation of collagen fibres, with a shift from predominantly Type I collagen to an increase in weaker Type III collagen.</li>
+                        <li><strong>Cellular Changes:</strong> An increase in the number of tenocytes (tendon cells) and changes in their shape from elongated to rounded.</li>
+                        <li><strong>Neovascularisation:</strong> Ingrowth of new, disorganised blood vessels, often accompanied by sensory nerve fibres, which is thought to be a source of pain.</li>
+                        <li><strong>Increased Ground Substance:</strong> An increase in the non-collagenous matrix (e.g., glycosaminoglycans and proteoglycans), leading to tendon thickening.</li>
+                    </ul>
+                    <p class="mt-4">This process weakens the tendon's structure, reducing its capacity to handle tensile loads.</p>
+                </div>
+
+                <div class="card mb-12">
+                    <h3 class="text-2xl font-bold primary-text mb-4">Aetiology: Causes and Risk Factors</h3>
+                    <p class="mb-4">Achilles tendinopathy results from excessive cumulative load on the tendon, exceeding its capacity to repair and adapt. Risk factors can be divided into intrinsic and extrinsic categories.</p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <h4 class="font-bold text-lg mb-2 primary-text">Intrinsic Factors (Patient-related)</h4>
+                            <ul class="bullet-list space-y-2">
+                                <li><strong>Age:</strong> Most common in individuals aged 30-50.</li>
+                                <li><strong>Genetics:</strong> Certain gene polymorphisms may predispose individuals.</li>
+                                <li><strong>Biomechanical Issues:</strong> Poor foot mechanics, calf muscle weakness/tightness, reduced ankle dorsiflexion.</li>
+                                <li><strong>Medical Conditions:</strong> Obesity, hypertension, diabetes, hypercholesterolaemia.</li>
+                                <li><strong>Medications:</strong> Fluoroquinolone antibiotics, long-term corticosteroid use.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <h4 class="font-bold text-lg mb-2 primary-text">Extrinsic Factors (Activity-related)</h4>
+                            <ul class="bullet-list space-y-2">
+                                <li><strong>Overuse:</strong> Sudden increases in training intensity, duration, or frequency.</li>
+                                <li><strong>Poor Technique:</strong> Incorrect form during sporting activities.</li>
+                                <li><strong>Inappropriate Footwear:</strong> Lack of support or cushioning.</li>
+                                <li><strong>Training Surface:</strong> Consistently running on hard or sloped surfaces.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-12">
+                    <h3 class="text-2xl font-bold primary-text mb-4">Clinical Presentation: History and Examination</h3>
+                    <h4 class="font-bold text-xl primary-text mb-2">History</h4>
+                    <ul class="bullet-list space-y-2 mb-4">
+                        <li><strong>Insidious Onset:</strong> Pain developed gradually.</li>
+                        <li><strong>Activity-Related Pain:</strong> Worse at start, improves during, worse after.</li>
+                        <li><strong>Morning Stiffness:</strong> Classic feature.</li>
+                        <li><strong>Localised Pain:</strong> Patient can pinpoint the area.</li>
+                    </ul>
+                    <h4 class="font-bold text-xl primary-text mb-2">Examination</h4>
+                    <ul class="bullet-list space-y-2">
+                        <li><strong>Inspection:</strong> Localised swelling, fusiform (mid-portion) or bony prominence (insertional).</li>
+                        <li><strong>Palpation:</strong> Localised tenderness, may feel thickened/nodular.</li>
+                        <li><strong>Range of Motion:</strong> Pain with active/passive dorsiflexion.</li>
+                        <li><strong>Functional Assessment:</strong> Pain on single-leg heel raise or hop.</li>
+                    </ul>
+                </div>
+
+                <div class="card mb-12">
+                    <h3 class="text-2xl font-bold primary-text mb-4">Diagnosis: Key Criteria, Special Tests & Investigations</h3>
+                    <p class="mb-4">Diagnosis is primarily clinical.</p>
+                    <h4 class="font-bold text-xl primary-text mb-2">Special Tests</h4>
+                    <div class="grid md:grid-cols-2 gap-6 mt-4">
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <h5 class="font-bold text-lg mb-2 primary-text">Painful Arc Sign</h5>
+                            <p class="mb-3 text-sm">Area of tenderness moves proximally with dorsiflexion.</p>
+                            <a href="https://www.youtube.com/watch?v=_BT0kGKzqv0" target="_blank" class="inline-block primary-dark text-white font-semibold px-4 py-2 rounded-lg hover:bg-blue-700 transition">Watch Demo</a>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <h5 class="font-bold text-lg mb-2 primary-text">Royal London Hospital Test</h5>
+                            <p class="mb-3 text-sm">Pain reduces on palpation when tendon is under tension (dorsiflexion).</p>
+                             <a href="https://www.youtube.com/watch?v=VEOL0tX2rcQ" target="_blank" class="inline-block primary-dark text-white font-semibold px-4 py-2 rounded-lg hover:bg-blue-700 transition">Watch Demo</a>
+                        </div>
+                    </div>
+                    <h4 class="font-bold text-xl primary-text mb-2 mt-6">Relevant Investigations</h4>
+                    <ul class="bullet-list space-y-2">
+                        <li><strong>Imaging not usually required.</strong></li>
+                        <li><strong>Ultrasound:</strong> Modality of choice. Shows thickening, hypoechoic areas, neovascularisation.</li>
+                        <li><strong>MRI:</strong> For complex cases or pre-op planning.</li>
+                    </ul>
+                </div>
+                
+                <div class="card mb-12">
+                     <h3 class="text-2xl font-bold primary-text mb-4">Differential Diagnoses</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-gray-200">
+                                <tr>
+                                    <th class="p-3 font-semibold">Condition</th>
+                                    <th class="p-3 font-semibold">Key Differentiating Features</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b"><td class="p-3 font-medium">Achilles Tendon Rupture</td><td class="p-3">Acute onset, "pop", palpable gap, positive Simmonds' triad.</td></tr>
+                                <tr class="border-b bg-gray-50"><td class="p-3 font-medium">Retrocalcaneal Bursitis</td><td class="p-3">Pain anterior to tendon insertion; positive "two-finger squeeze" test.</td></tr>
+                                <tr class="border-b"><td class="p-3 font-medium">Sever's Disease</td><td class="p-3">Skeletally immature patients (8-14 yrs); pain on calcaneal squeeze.</td></tr>
+                                <tr class="border-b bg-gray-50"><td class="p-3 font-medium">Haglund's Deformity</td><td class="p-3">Bony prominence on posterior calcaneus.</td></tr>
+                                <tr class="border-b"><td class="p-3 font-medium">Sural Nerve Entrapment</td><td class="p-3">Pain/paraesthesia on lateral foot/heel.</td></tr>
+                                <tr class="border-b bg-gray-50"><td class="p-3 font-medium">Referred Pain (S1 Radiculopathy)</td><td class="p-3">Associated back pain, dermatomal/myotomal changes.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card mb-12">
+                    <h3 class="text-2xl font-bold primary-text mb-4">Management: Treatment Strategies</h3>
+                    <div id="nested-tabs-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <a class="nested-tab-button active" onclick="changeNestedTab(event, 'nested-tab-load')">Education & Load</a>
+                        <a class="nested-tab-button" onclick="changeNestedTab(event, 'nested-tab-exercise')">Exercise Therapy</a>
+                        <a class="nested-tab-button" onclick="changeNestedTab(event, 'nested-tab-adjuncts')">Adjunctive Therapies</a>
+                        <a class="nested-tab-button" onclick="changeNestedTab(event, 'nested-tab-other')">Other Interventions</a>
+                    </div>
+                    <div id="nested-tab-content-container">
+                        <div id="nested-tab-load" class="nested-tab-content active"><h4 class="font-bold text-lg mb-2 primary-text">Education and Load Management</h4><ul class="bullet-list space-y-2"><li><strong>Explain Diagnosis:</strong> Degenerative, not inflammatory. Recovery takes time.</li><li><strong>Activity Modification:</strong> Relative rest, not complete. Modify provocative activities. Keep pain < 4/10.</li></ul></div>
+                        <div id="nested-tab-exercise" class="nested-tab-content"><h4 class="font-bold text-lg mb-2 primary-text">Exercise Therapy</h4><ul class="bullet-list space-y-2"><li><strong>Isometric Loading:</strong> For early analgesia.</li><li><strong>Isotonic (Heavy Slow Resistance):</strong> Current best practice.</li><li><strong>Eccentric Loading:</strong> Can be provocative for insertional tendinopathy.</li></ul></div>
+                        <div id="nested-tab-adjuncts" class="nested-tab-content"><h4 class="font-bold text-lg mb-2 primary-text">Adjunctive Therapies</h4><ul class="bullet-list space-y-2"><li><strong>Footwear/Orthotics:</strong> Supportive shoes, temporary heel lift.</li><li><strong>Pharmacological:</strong><ul class="bullet-list ml-4 space-y-1"><li>Analgesia: Paracetamol, topical NSAIDs.</li><li>Oral NSAIDs: Short-term use only.</li><li><strong>Corticosteroid Injections: Contraindicated.</strong></li></ul></li></ul></div>
+                        <div id="nested-tab-other" class="nested-tab-content"><h4 class="font-bold text-lg mb-2 primary-text">Other Interventions (Specialist Referral)</h4><ul class="bullet-list space-y-2"><li><strong>ESWT:</strong> If no response after 3-6 months of active load management.</li><li><strong>Specialist Injections (PRP etc.):</strong> Mixed evidence base.</li><li><strong>Surgery:</strong> Last resort after 6-12 months of failed conservative management.</li></ul></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="text-2xl font-bold primary-text mb-4">Complications</h3>
+                    <ul class="bullet-list space-y-2">
+                        <li><strong>Chronic Pain and Disability:</strong> Can become persistent, limiting activity.</li>
+                        <li><strong>Achilles Tendon Rupture:</strong> Degenerative process increases risk of tear.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- General Info Page Content -->
+    <div id="general" class="page-content">
+        <!-- Hero Section -->
+        <section class="primary-dark text-white">
+            <div class="container mx-auto px-6 py-20 text-center">
+                <h1 class="text-5xl font-bold mb-4">General Information on Tendinopathies</h1>
+                <p class="text-lg max-w-3xl mx-auto">Summary of the most recent therapeutic guidelines</p>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-6 py-12">
+            <section>
+                <div class="card mb-12">
+                    <h3 class="text-2xl font-bold primary-text mb-4">Features of a Progressive Loading Program</h3>
+                    <p class="mb-4">A progressive loading program should involve:</p>
+                    <ul class="bullet-list space-y-4">
+                        <li>
+                            <strong>Gradual return to physical activity</strong>
+                            <ul class="bullet-list ml-6 mt-2 space-y-1 text-gray-700">
+                                <li>This may reduce the risk of reinjury and prevent deconditioning.</li>
+                                <li>It may not affect long-term outcomes of tendinopathy.</li>
+                                <li><strong>Example:</strong> For lower limb tendinopathy, start with a slow-walking program and gradually build towards reintroducing the desired physical activity (e.g., running).</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Start an eccentric-concentric loading program</strong>
+                            <ul class="bullet-list ml-6 mt-2 space-y-1 text-gray-700">
+                                <li>This may promote positive effects on the tendon's structural integrity and load-bearing properties.</li>
+                                <li>Other forms of reduced-loading programs that do not cause tendon damage may also be appropriate.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Monitor and adjust the tendon loading</strong>
+                             <ul class="bullet-list ml-6 mt-2 space-y-1 text-gray-700">
+                                <li>If pain after exercise increases by at least 2 points on a 10-point pain-score scale, reduce the load on the tendon for several days.</li>
+                                <li>Return to exercise at a lower load when pain improves.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="mt-4 p-4 bg-gray-100 rounded-lg text-sm">
+                        <p><strong>Note:</strong> In <strong>eccentric contraction</strong>, the muscle is lengthening during contraction (e.g., downward phase of a biceps curl). In a <strong>concentric contraction</strong>, the muscle is shortening (e.g., upward phase of a biceps curl).</p>
+                    </div>
+                </div>
+
+                <div class="card mb-12">
+                    <h3 class="text-2xl font-bold primary-text mb-4">Management for Tendinopathic Tears</h3>
+                    <p class="mb-4">Nontraumatic (degenerative) tears should be distinguished from acute traumatic tears as the management differs. Acute traumatic tears are associated with a specific event of sufficient force.</p>
+                    <ul class="bullet-list space-y-2">
+                        <li><strong>Partial traumatic tears and tendinopathic microtears</strong> are usually managed <strong>nonsurgically</strong>.</li>
+                        <li>Partial traumatic tears can progress to complete tears, and <strong>surgical referral</strong> at this stage may be appropriate.</li>
+                    </ul>
+                </div>
+                
+                <div class="card mb-12">
+                    <h3 class="text-2xl font-bold primary-text mb-4">Pharmacological Management</h3>
+                     <p class="mb-4">Oral analgesics are often not very effective; however, a trial of simple analgesia is reasonable initially.</p>
+                    <ul class="bullet-list space-y-2">
+                        <li><strong>Local peritendinous corticosteroid injections</strong> to <strong>non-weightbearing</strong> tendons may be useful for short-term pain relief (lasting 6 to 8 weeks).</li>
+                        <li>They do not appear to alter the pathology or have any effect on long-term outcomes.</li>
+                        <li>Injections should <strong>not be used</strong> if <strong>major weightbearing tendons</strong> (e.g., Achilles, patellar, tibialis posterior) are involved. Seek specialist advice.</li>
+                    </ul>
+                </div>
+
+                <div class="card danger-light border danger-border">
+                    <h3 class="text-2xl font-bold danger-text mb-4">Management Strategies with No Benefit and Potential Harm</h3>
+                    <p class="danger-text mb-4">The following injection therapies are <strong>not recommended</strong> for the management of tendinopathy because of insufficient evidence of benefit:</p>
+                    <ul class="bullet-list space-y-2">
+                        <li>Stem cells</li>
+                        <li>Autologous whole blood</li>
+                        <li>Platelet-rich plasma (PRP)</li>
+                        <li>Platelet-rich fibrin matrix</li>
+                        <li>Polidocanol (a sclerosing agent)</li>
+                        <li>Prolotherapy (injection of an irritant solution)</li>
+                    </ul>
+                </div>
+
+                <div class="card mt-12 text-center accent-light">
+                    <h3 class="text-xl font-bold primary-text mb-2">Source Information</h3>
+                    <p>The information on this page is a summary based on Therapeutic Guidelines.</p>
+                    <a href="https://www.tg.org.au/" target="_blank" class="inline-block mt-4 primary-dark text-white font-semibold px-6 py-2 rounded-lg hover:bg-blue-700 transition">Visit Therapeutic Guidelines Home Page</a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-8">
+            <h3 class="text-xl font-bold mb-4">Further Reading & Resources</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="font-semibold text-blue-300 mb-2">For Patients</h4>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="https://www.healthdirect.gov.au/achilles-tendinopathy" target="_blank" class="hover:underline">Healthdirect Australia</a></li>
+                        <li><a href="https://sma.org.au/resources/injury-fact-sheets/" target="_blank" class="hover:underline">Sports Medicine Australia</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-blue-300 mb-2">For Clinicians</h4>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="https://bjsm.bmj.com/" target="_blank" class="hover:underline">BJSM</a></li>
+                        <li><a href="https://www.physio-pedia.com/Achilles_Tendinopathy" target="_blank" class="hover:underline">Physiopedia</a></li>
+                        <li><a href="https://www.choosingwisely.org.au/" target="_blank" class="hover:underline">Choosing Wisely Australia</a></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h4 class="font-semibold text-blue-300 mb-2">GP Resources</h4>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="https://www.racgp.org.au/check/checkup-june-2018/achilles-tendinopathy-a-clinical-guide" target="_blank" class="hover:underline">RACGP CheckUP Guide</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center text-gray-400 mt-8 pt-4 border-t border-gray-700">
+                <p>&copy; 2025 The Sama Bullets. For informational purposes only. Always consult a healthcare professional.</p>
+                <p class="mt-2">Created by <a href="https://thesamagp.com/" target="_blank" class="hover:underline text-blue-300">The Sama GP</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchPage(event, pageId) {
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+
+            const navLinks = document.querySelectorAll('#main-nav .nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+
+        function changeNestedTab(event, tabIDToShow) {
+            const buttonElement = event.currentTarget;
+            const contentContainer = document.getElementById('nested-tab-content-container');
+            const tabsContainer = document.getElementById('nested-tabs-container');
+            
+            if (contentContainer && tabsContainer) {
+                for (let i = 0; i < contentContainer.children.length; i++) {
+                    contentContainer.children[i].classList.remove('active');
+                }
+                for (let i = 0; i < tabsContainer.children.length; i++) {
+                    tabsContainer.children[i].classList.remove('active');
+                }
+                document.getElementById(tabIDToShow).classList.add('active');
+                buttonElement.classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
